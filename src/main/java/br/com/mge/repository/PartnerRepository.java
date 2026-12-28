@@ -1,0 +1,1 @@
+package br.com.mge.repository;import br.com.mge.model.Partner;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;public interface PartnerRepository extends JpaRepository<Partner,Long>{List<Partner> findByApprovedTrueAndBlockedFalse();}

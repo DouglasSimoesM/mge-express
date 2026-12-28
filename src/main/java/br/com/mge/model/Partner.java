@@ -1,0 +1,2 @@
+package br.com.mge.model;import jakarta.persistence.*;import lombok.*;
+@Entity @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder public class Partner{@Id @GeneratedValue(strategy=GenerationType.IDENTITY)private Long id;@Column(nullable=false)private String name;private String phone;@Column(length=1000)private String specialties;private String region;private boolean approved=false;private boolean blocked=false;}

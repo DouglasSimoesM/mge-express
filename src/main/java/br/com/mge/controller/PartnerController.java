@@ -1,0 +1,3 @@
+package br.com.mge.controller;import br.com.mge.model.*;import br.com.mge.repository.*;import br.com.mge.service.OrderService;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/profissional")public class PartnerController{private final PartnerRepository partners;private final ServiceOrderRepository orders;private final OrderService service;public PartnerController(PartnerRepository p,ServiceOrderRepository o,OrderService s){partners=p;orders=o;service=s;}
+@GetMapping("/chamados")List<ServiceOrder> calls(){return orders.findByStatusOrderByCreatedAtDesc("PENDENTE");}@PostMapping("/{id}/aceitar/{pedidoId}")ServiceOrder accept(@PathVariable Long id,@PathVariable Long pedidoId){return service.accept(pedidoId,id);}}

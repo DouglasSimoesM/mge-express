@@ -1,0 +1,1 @@
+package br.com.mge.repository;import br.com.mge.model.ServiceItem;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;public interface ServiceItemRepository extends JpaRepository<ServiceItem,Long>{List<ServiceItem> findByActiveTrueOrderByCategoryAscNameAsc();List<ServiceItem> findAllByOrderByCategoryAscNameAsc();}
